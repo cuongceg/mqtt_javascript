@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>MQTT Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- mqtt.js for browser -->
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="login">
+      <label>MSSV:</label>
+      <input id="inputId" placeholder="Nhập MSSV của bạn..." />
+      <button id="btnConnect">Kết nối</button>
+      <span id="connState" class="badge">DISCONNECTED</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="users">
+      <div class="users-header">Đang kết nối</div>
+      <ul id="userList"></ul>
+    </aside>
+
+    <section class="chat">
+      <div class="chat-header">
+        <div>Đang xem: <span id="currentRoom">global (nhóm)</span></div>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="composer">
+        <input id="msgInput" placeholder="Nhập tin nhắn..." />
+        <button id="btnSend">Send</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tips">
+    * Mục “global” là chat nhóm; chọn một user để chat riêng 2 người.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
